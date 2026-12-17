@@ -126,8 +126,7 @@ thead th:first-child{background:#16304f;color:#fff;font-weight:700}
  .gallery li{flex-basis:calc((100% - 32px)/3)}
  .gbtn{display:flex;align-items:center;justify-content:center;position:absolute;top:calc(50% - 40px);width:44px;height:44px;border:0;border-radius:50%;background:rgba(30,58,95,.75);color:#fff;cursor:pointer;z-index:2;transition:opacity .2s,background .2s}
  .gbtn:hover{background:rgba(30,58,95,.95)}
- .gbtn[disabled]{opacity:0;pointer-events:none}
- .gbtn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .gbtn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
  .gprev{left:-14px}.gnext{right:-14px}
 }
 
@@ -282,7 +281,7 @@ footer a{color:#fff;text-decoration:none}
 </div></section>
 
 <section id="inside" class="sec bg-c"><div class="wrap">
- <h2>林口聲揚聽力中心實景｜隔音聽力室與一對一檢測</h2>
+ <h2>林口聲揚聽力中心實景<span class="d-none d-md-inline">｜隔音聽力室與一對一檢測</span></h2>
  <div class="hint d-md-none">← 左右滑動查看更多 →</div>
  <div class="gwrap">
   <button class="gbtn gprev" type="button" aria-label="上一張"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -354,7 +353,7 @@ footer a{color:#fff;text-decoration:none}
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 // 圖片備援：本地圖片不存在時顯示帶建議尺寸的佔位圖框
-document.querySelectorAll('img[data-size]').forEach(function(i){
+function imgFallback(i){
  i.onerror=function(){
   i.onerror=null;
   var s=i.dataset.size,w=s.split('×')[0],h=s.split('×')[1];
@@ -362,7 +361,8 @@ document.querySelectorAll('img[data-size]').forEach(function(i){
   i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
  };
  if(i.complete&&i.naturalWidth===0)i.onerror();
-});
+}
+document.querySelectorAll('img[data-size]').forEach(imgFallback);
 
 (function(){
  var root=document.documentElement,
@@ -415,20 +415,48 @@ document.querySelectorAll('img[data-size]').forEach(function(i){
  });
 
 
- // 門市實景：箭頭捲動（手機以手指滑動）
+ // 門市實景：無限循環滑動（前後各複製一組，停止捲動時無縫跳回中間組）
  (function(){
   var g=document.getElementById('gallery');if(!g)return;
   var prev=document.querySelector('.gprev'),next=document.querySelector('.gnext');
-  function step(){var li=g.querySelector('li');return li?li.getBoundingClientRect().width+16:300;}
-  function upd(){prev.disabled=g.scrollLeft<=4;next.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;}
+  var orig=[].slice.call(g.children),n=orig.length;
+  function copies(){
+   var f=document.createDocumentFragment();
+   orig.forEach(function(li){
+    var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');
+    c.querySelectorAll('img').forEach(function(i){i.alt='';imgFallback(i);});
+    f.appendChild(c);
+   });
+   return f;
+  }
+  g.insertBefore(copies(),g.firstChild);
+  g.appendChild(copies());
+  var items=g.children;
+  function setW(){return items[n].offsetLeft-items[0].offsetLeft;}
+  function jump(x){
+   g.style.scrollSnapType='none';g.scrollLeft=x;
+   requestAnimationFrame(function(){requestAnimationFrame(function(){g.style.scrollSnapType='';});});
+  }
+  function norm(){
+   var sw=setW(),x=g.scrollLeft;
+   if(x<sw-2)jump(x+sw);else if(x>=2*sw-2)jump(x-sw);
+  }
+  var t;
+  g.addEventListener('scroll',function(){
+   var sw=setW(),x=g.scrollLeft,max=g.scrollWidth-g.clientWidth;
+   if(x<8||x>max-8){norm();return;}   // 快到盡頭時立即跳回，避免撞邊
+   clearTimeout(t);t=setTimeout(norm,120);
+  },{passive:true});
+  function step(){return items[1].offsetLeft-items[0].offsetLeft;}
   prev.addEventListener('click',function(){g.scrollBy({left:-step(),behavior:reduce.matches?'auto':'smooth'});});
   next.addEventListener('click',function(){g.scrollBy({left:step(),behavior:reduce.matches?'auto':'smooth'});});
-  g.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
   g.addEventListener('keydown',function(e){
    if(e.key==='ArrowRight'){e.preventDefault();next.click();}
    if(e.key==='ArrowLeft'){e.preventDefault();prev.click();}
   });
-  upd();
+  function start(){jump(setW());}
+  start();window.addEventListener('resize',function(){norm();});
+  window.addEventListener('load',start);
  })();
  // 回到頂端
  var top=document.getElementById('toTop');
