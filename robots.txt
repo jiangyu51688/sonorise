@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jiangyu51688.github.io/sonorise/sitemap.xml
