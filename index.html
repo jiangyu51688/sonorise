@@ -113,6 +113,24 @@ thead th:first-child{background:#16304f;color:#fff;font-weight:700}
 .about p{color:#F1F5F9}
 .about blockquote{border-left:6px solid #fff;padding:8px 20px;font-size:20px;font-weight:700;color:#fff;margin:0 0 24px}
 
+/* 門市實景：可左右滑動 */
+.gwrap{position:relative}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:4px 0 14px;margin:0;list-style:none;scrollbar-width:thin;scrollbar-color:#B8C4D3 transparent}
+.gallery:focus-visible{outline:3px solid #F5A623;outline-offset:2px}
+.gallery li{flex:0 0 80%;scroll-snap-align:start}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#E8EEF5}
+.gallery figcaption{margin-top:10px;font-size:clamp(0.98rem,1.6vw,1.05rem);color:var(--color-text-soft);font-weight:400;line-height:1.6}
+.gbtn{display:none}
+@media(min-width:768px){
+ .gallery li{flex-basis:calc((100% - 32px)/3)}
+ .gbtn{display:flex;align-items:center;justify-content:center;position:absolute;top:calc(50% - 40px);width:44px;height:44px;border:0;border-radius:50%;background:rgba(30,58,95,.75);color:#fff;cursor:pointer;z-index:2;transition:opacity .2s,background .2s}
+ .gbtn:hover{background:rgba(30,58,95,.95)}
+ .gbtn[disabled]{opacity:0;pointer-events:none}
+ .gbtn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+ .gprev{left:-14px}.gnext{right:-14px}
+}
+
 /* FAQ：線條分隔手風琴 */
 .faq{max-width:800px;margin:0 auto}
 .faq .accordion{--bs-accordion-bg:transparent;--bs-accordion-border-width:0}
@@ -263,6 +281,23 @@ footer a{color:#fff;text-decoration:none}
  <p class="mb-0">從專業聽力評估、政府補助申請協助到終身定期保養，聲揚用專業與溫度守護每一份聆聽的感動，陪您與摯愛再次聽見生活中的每聲微笑。</p>
 </div></section>
 
+<section id="inside" class="sec bg-c"><div class="wrap">
+ <h2>聲揚門市實景</h2>
+ <div class="hint d-md-none">← 左右滑動查看更多 →</div>
+ <div class="gwrap">
+  <button class="gbtn gprev" type="button" aria-label="上一張"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <ul class="gallery" id="gallery" tabindex="0" aria-label="門市實景照片，可左右滑動">
+   <li><figure><img src="./images/inside01-1.jpg" data-size="800×600" width="800" height="600" loading="lazy" alt="聲揚聽力師諮詢"><figcaption>聲揚聽力師諮詢</figcaption></figure></li>
+   <li><figure><img src="./images/inside01.jpg" data-size="800×600" width="800" height="600" loading="lazy" alt="隔音聽力室"><figcaption>隔音聽力室</figcaption></figure></li>
+   <li><figure><img src="./images/inside02.jpg" data-size="800×600" width="800" height="600" loading="lazy" alt="聽音檢測電腦調整"><figcaption>聽音檢測電腦調整</figcaption></figure></li>
+   <li><figure><img src="./images/inside03.jpg" data-size="800×600" width="800" height="600" loading="lazy" alt="聽力結果說明"><figcaption>聽力結果說明</figcaption></figure></li>
+   <li><figure><img src="./images/inside04.jpg" data-size="800×600" width="800" height="600" loading="lazy" alt="協助試戴"><figcaption>協助試戴</figcaption></figure></li>
+   <li><figure><img src="./images/inside05.jpg" data-size="800×600" width="800" height="600" loading="lazy" alt="乾淨明亮的舒適環境"><figcaption>乾淨明亮的舒適環境</figcaption></figure></li>
+  </ul>
+  <button class="gbtn gnext" type="button" aria-label="下一張"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+ </div>
+</div></section>
+
 <section id="faq" class="sec"><div class="wrap faq">
  <h2>配戴助聽器前必看！聲揚聽力師解答 5 大常見疑問</h2>
  <div class="accordion" id="fq">
@@ -379,6 +414,22 @@ document.querySelectorAll('img[data-size]').forEach(function(i){
   });
  });
 
+
+ // 門市實景：箭頭捲動（手機以手指滑動）
+ (function(){
+  var g=document.getElementById('gallery');if(!g)return;
+  var prev=document.querySelector('.gprev'),next=document.querySelector('.gnext');
+  function step(){var li=g.querySelector('li');return li?li.getBoundingClientRect().width+16:300;}
+  function upd(){prev.disabled=g.scrollLeft<=4;next.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;}
+  prev.addEventListener('click',function(){g.scrollBy({left:-step(),behavior:reduce.matches?'auto':'smooth'});});
+  next.addEventListener('click',function(){g.scrollBy({left:step(),behavior:reduce.matches?'auto':'smooth'});});
+  g.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  g.addEventListener('keydown',function(e){
+   if(e.key==='ArrowRight'){e.preventDefault();next.click();}
+   if(e.key==='ArrowLeft'){e.preventDefault();prev.click();}
+  });
+  upd();
+ })();
  // 回到頂端
  var top=document.getElementById('toTop');
  function onScroll(){top.classList.toggle('show',window.pageYOffset>400);}
