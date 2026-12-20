@@ -35,173 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Montserrat:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<style>
-:root{--navy:#1E3A5F;--cream:#FAF8F5;--line:#06C755;--text:#2D3748;--color-text-soft:#4A5568}
-html{scroll-behavior:smooth}
-html.menu-open,html.menu-open body{overflow:hidden}
-body{font-family:'Noto Sans TC','Inter',sans-serif;color:var(--text);font-size:17px;line-height:1.75;padding-bottom:60px;background:#fff}
-h1,h2,h3{color:var(--navy);font-weight:700}
-h1{font-size:28px;line-height:1.35}h2{font-size:24px;line-height:1.4;margin-bottom:20px}
-p{margin-bottom:20px}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-section{padding:56px 0}
-section[id]{scroll-margin-top:72px}
-a:focus-visible,button:focus-visible{outline:3px solid #F5A623;outline-offset:2px}
-
-/* 內文：不粗體、統一字級／色彩／間距（Hero 不套用） */
-.sec p,.sec li,.accordion-body{font-size:clamp(0.98rem,1.6vw,1.05rem);color:var(--color-text-soft);font-weight:400}
-.sec p{margin:0 0 16px}
-.faq .accordion-body{margin:0}
-
-/* Navbar */
-nav.navbar.sticky-top{background:#fff;box-shadow:0 2px 10px rgba(30,58,95,.1);padding:8px 0;z-index:9999}
-.logo{height:44px;width:auto;display:block}
-.btn-line{background:var(--line);color:#fff;font-weight:700;border-radius:50px;padding:14px 28px;font-size:18px;border:0;display:inline-block;text-decoration:none}
-.btn-line:hover{background:#05a847;color:#fff}
-.line-fixed{position:fixed;top:14px;right:24px;z-index:10000;padding:10px 24px;font-size:16px;box-shadow:0 4px 14px rgba(6,199,85,.35)}
-
-/* 選單：桌面橫向、手機全螢幕覆蓋 */
-.menu-btn,.menu-close{display:none}
-.menu-list{list-style:none;margin:0;padding:0}
-.menu-list a{text-decoration:none;font-weight:500;color:var(--navy)}
-@media(min-width:768px){
- .menu{margin-left:auto}
- .menu-list{display:flex;gap:2px}
- .menu-list a{display:block;padding:10px 9px;font-size:15px}
- .menu-list a:hover{color:var(--line)}
- nav .wrap{padding-right:150px}
-}
-@media(min-width:992px){
- .menu-list a{padding:10px 14px;font-size:16px}
- nav .wrap{padding-right:170px}
-}
-@media(max-width:767.98px){
- .menu-btn{display:inline-flex;align-items:center;gap:8px;margin-left:auto;min-width:44px;min-height:44px;padding:6px 12px;border:1.5px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);font:700 14px/1 'Noto Sans TC',sans-serif;cursor:pointer}
- .menu{position:fixed;inset:0;z-index:9999;background:#1E3A5F;display:flex;align-items:center;justify-content:center;overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-16px);transition:opacity .28s ease,transform .28s ease,visibility 0s linear .28s}
- .menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .28s ease,transform .28s ease}
- .menu-close{display:inline-flex;align-items:center;justify-content:center;position:absolute;top:8px;right:20px;min-width:44px;min-height:44px;padding:10px 18px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font:700 20px/1 'Noto Sans TC',sans-serif;cursor:pointer}
- .menu-list{display:flex;flex-direction:column;align-items:center;gap:10px;padding:72px 0 24px}
- .menu-list a{display:block;padding:14px 32px;font-size:22px;font-weight:700;line-height:1.6;color:#fff;text-align:center}
- .menu-list a:hover{opacity:.85}
-}
-
-/* Hero（不變動） */
-.hero{position:relative;color:#fff;padding:72px 0 64px;background:#16304f url('./images/hero_01.jpg') center/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,15,28,.82) 0%,rgba(10,15,28,.62) 100%)}
-.hero .wrap{position:relative}
-.hero h1{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45)}
-.hero p{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 28px;padding:0;list-style:none}
-.tags li{background:rgba(255,255,255,.3);color:#fff;border-radius:50px;padding:6px 18px;font-weight:700;font-size:16px;line-height:1.6;text-shadow:0 1px 3px rgba(0,0,0,.55)}
-
-/* 重點螢光標記 */
-.hl{background:linear-gradient(transparent 55%,rgba(255,255,0,.4) 55%);color:#ffff00;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-/* Compare */
-.bg-c{background:var(--cream)}
-.tw{overflow-x:auto;border-radius:12px;box-shadow:0 4px 16px rgba(30,58,95,.1)}
-.hint{text-align:center;color:var(--navy);font-weight:500;font-size:15px;margin-bottom:8px}
-table{border-collapse:separate;border-spacing:0;min-width:760px;width:100%;background:#fff;font-size:16px}
-th,td{padding:14px 16px;border-bottom:1px solid #E2E8F0;vertical-align:top;min-width:200px}
-td{font-weight:400;color:var(--color-text-soft)}
-thead th{background:var(--navy);color:#fff}
-th:first-child,td:first-child{position:sticky;left:0;min-width:110px;font-weight:500;background:#E8EEF5;color:var(--navy);z-index:1}
-thead th:first-child{background:#16304f;color:#fff;font-weight:700}
-.source{display:flex;align-items:center;gap:16px;margin-top:22px}
-.source img{width:80px;height:80px;border-radius:50%;object-fit:cover;flex:0 0 80px;display:block}
-.source p{margin:0}
-
-/* Products */
-.products{background:#f3f3f1}
-.carousel{max-width:760px;margin:24px auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(30,58,95,.12)}
-.carousel-item img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.carousel-caption{position:static;background:#fff;color:var(--text);text-align:left;padding:20px 24px 48px}
-.carousel-caption h3{font-size:22px;margin-bottom:8px}.carousel-caption p{margin:0}
-.carousel-control-prev,.carousel-control-next{top:0;bottom:auto;height:min(46vw,300px);width:15%}
-.carousel-control-prev-icon,.carousel-control-next-icon{background-color:rgba(30,58,95,.8);border-radius:50%;padding:20px;background-size:50%}
-.carousel-indicators{bottom:8px}.carousel-indicators [data-bs-target]{background-color:var(--navy);width:12px;height:12px;border-radius:50%}
-
-/* About */
-.about{position:relative;color:#fff;background:#0a0f1c url('./images/sec2bg.jpg') center/cover no-repeat}
-.about::before{content:"";position:absolute;inset:0;background:rgba(10,15,28,.75)}
-.about .wrap{position:relative;max-width:860px}
-.about h2{color:#fff}
-.about p{color:#F1F5F9}
-.about blockquote{border-left:6px solid #fff;padding:8px 20px;font-size:20px;font-weight:700;color:#fff;margin:0 0 24px}
-
-/* 門市實景：可左右滑動 */
-.gwrap{position:relative}
-.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:4px 0 14px;margin:0;list-style:none;scrollbar-width:thin;scrollbar-color:#B8C4D3 transparent}
-.gallery:focus-visible{outline:3px solid #F5A623;outline-offset:2px}
-.gallery li{flex:0 0 80%;scroll-snap-align:start}
-.gallery figure{margin:0}
-.gallery img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#E8EEF5}
-.gallery figcaption{margin-top:10px;font-size:clamp(0.98rem,1.6vw,1.05rem);color:var(--color-text-soft);font-weight:400;line-height:1.6}
-.gbtn{display:none}
-@media(min-width:768px){
- .gallery li{flex-basis:calc((100% - 32px)/3)}
- .gbtn{display:flex;align-items:center;justify-content:center;position:absolute;top:calc(50% - 40px);width:44px;height:44px;border:0;border-radius:50%;background:rgba(30,58,95,.75);color:#fff;cursor:pointer;z-index:2;transition:opacity .2s,background .2s}
- .gbtn:hover{background:rgba(30,58,95,.95)}
-  .gbtn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
- .gprev{left:-14px}.gnext{right:-14px}
-}
-
-/* FAQ：線條分隔手風琴 */
-.faq{max-width:800px;margin:0 auto}
-.faq .accordion{--bs-accordion-bg:transparent;--bs-accordion-border-width:0}
-.faq .accordion-item{background:transparent;border:0;border-bottom:1px solid #CBD5E0;border-radius:0}
-.faq .accordion-item:first-child{border-top:1px solid #CBD5E0}
-.faq .accordion-button{background:transparent;box-shadow:none;font-size:18px;font-weight:700;color:var(--navy);padding:20px 4px;line-height:1.5}
-.faq .accordion-button:not(.collapsed){background:transparent;color:var(--navy)}
-.faq .accordion-button::after{background-image:none;content:'+';font-size:30px;line-height:1;width:auto;height:auto;transform:none;color:var(--navy);font-weight:400}
-.faq .accordion-button:not(.collapsed)::after{content:'−'}
-.faq .accordion-body{padding:0 4px 22px;line-height:1.75}
-
-/* Location */
-.mapbox{width:100%;height:420px;border:0;border-radius:16px;display:block}
-
-/* Final CTA：滿版背景圖 */
-.final-sec{position:relative;color:#fff;padding:72px 0;margin-bottom:1px;background:#0a0f1c url('./images/aboutus.jpeg') center/cover no-repeat}
-.final-sec::before{content:"";position:absolute;inset:0;background:rgba(10,15,28,.75)}
-.final-sec .wrap{position:relative;max-width:860px}
-.final-sec h2{color:#fff}
-.final-sec p,.final-sec li{color:#F1F5F9}
-.final-sec ol{padding-left:22px;margin-bottom:24px}.final-sec li{margin-bottom:8px}
-.final-sec b{font-weight:400}
-.final-sec small{display:block;margin-top:14px;color:#F1F5F9}
-
-/* Footer */
-footer{background:#16304f;color:#dbe4ef;padding:28px 0 20px;font-size:15px}
-footer a{color:#fff;text-decoration:none}
-.frow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;text-align:center}
-.frow .sep{opacity:.5}
-.ico{display:inline-flex;align-items:center;color:#fff}
-.ico svg{width:26px;height:26px;fill:currentColor}
-.ico:hover{color:var(--line)}
-.copy{font-size:10px;text-align:center;margin:16px 0 0;opacity:.85;line-height:1.6}
-
-/* 手機底部固定列 */
-.sticky-bar{position:fixed;left:0;right:0;bottom:0;height:60px;display:flex;z-index:1030}
-.sticky-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
-.sticky-bar svg{width:22px;height:22px;fill:#fff;flex:0 0 22px}
-
-/* 回到頂端 */
-.to-top{position:fixed;right:16px;bottom:76px;z-index:1040;width:48px;height:48px;border:0;border-radius:50%;background:rgba(30,58,95,.55);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:700 10px/1 'Inter',sans-serif;cursor:pointer;opacity:0;visibility:hidden;transition:transform .2s ease,opacity .3s ease,visibility 0s linear .3s}
-.to-top.show{opacity:1;visibility:visible;transition:transform .2s ease,opacity .3s ease}
-.to-top:hover{transform:translateY(-2px)}
-.to-top svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-
-@media(min-width:768px){
- body{padding-bottom:0;font-size:18px}h1{font-size:36px}h2{font-size:30px}
- .sticky-bar{display:none}
- .hero{padding:110px 0 100px}
- .hero .wrap>*{max-width:820px}
- .mapbox{height:480px}
- .to-top{right:24px;bottom:24px}
- .final-sec{padding:96px 0}
-}
-@media(max-width:767.98px){footer{padding-bottom:84px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="./css/style.css?v=20261220">
 </head>
 <body>
 
@@ -232,8 +66,8 @@ footer a{color:#fff;text-decoration:none}
  <div class="wrap">
   <h1>【新北林口助聽器推薦】在地高評價聽力中心，國考聽力師一對一免費檢測與試聽</h1>
   <p>正在尋找新北助聽器或林口助聽器推薦的服務嗎？家裡長輩看電視越開越大聲、日常對話經常「有聽沒有懂」，或是擔心買了助聽器卻因為聲音吵雜、配戴不適而閒置在抽屜嗎？選對專業的聽力中心與驗配師，往往比單純挑選高價機型更重要。</p>
-  <p>位於新北林口在地的聲揚助聽器，<mark class="hl">鄰近林口長庚醫院生活圈與機捷A9站</mark>，交通便利好停車，讓長輩與陪同家屬免去跨區奔波的辛勞。聲揚堅持由具備國家考試合格認證的專業聽力師親自駐點，不同於一般門市僅做基礎銷售，<mark class="hl">聲揚提供完整的隔音室純音聽力檢查、語音辨識度評估</mark>，深入了解每一位使用者的聽損程度、耳道構造與日常生活場景需求。</p>
-  <p>針對初次配戴或想升級機型的客戶，聲揚引進歐美大廠多款最新 AI 智能降噪助聽器、隱形耳內型與免換電池充電款式，提供免費現場試戴與居家試聽服務，讓長輩在真實的家庭與外出環境中親身體驗清晰自然的音質，滿意再做決定、零壓力不強推銷。</p>
+  <p>位於新北林口在地的聲揚助聽器，<mark class="hl">鄰近林口長庚醫院生活圈與機捷A9站</mark>，交通便利好停車，讓長輩與陪同家屬免去跨區奔波的辛勞。聲揚堅持由具備國家考試合格認證的專業聽力師親自駐點，不同於一般門市僅做基礎銷售，<mark class="hl">聲揚提供完整的隔音室純音聽力評估、語音辨識分析</mark>，深入了解每一位使用者的聽損程度、耳道構造與日常生活場景需求。</p>
+  <p>針對初次配戴或想升級機型的客戶，聲揚引進歐美大廠多款最新 AI 智能降噪助聽器、隱形耳內機與免換電池充電款式，提供免費現場試戴與居家試聽服務，讓長輩在真實的家庭與外出環境中親身體驗清晰自然的音質，滿意再做決定、零壓力不強推銷。</p>
   <ul class="tags"><li>免費隔音室檢測</li><li>居家零壓力試聽</li><li>停車便利</li></ul>
   <a class="btn-line" href="https://lin.ee/YdcoSua" target="_blank" rel="noopener">立即預約</a>
  </div>
@@ -242,18 +76,18 @@ footer a{color:#fff;text-decoration:none}
 <section id="compare" class="sec bg-c"><div class="wrap">
  <h2>助聽器怎麼選才不踩雷？3 大主流機型規格與優缺點比較</h2>
  <p>每個人的聽損程度、耳道形狀與生活習慣都不同，沒有「最貴最好」，只有「最適合」。聲揚為您整理目前臨床上最受歡迎的三大主流機型，協助您快速找到理想款式：</p>
- <h3 style="font-size:20px;margin-bottom:8px">聲揚嚴選 3 大主流助聽器比較表</h3>
+ <h3 class="tbl-title">聲揚嚴選 3 大主流助聽器比較表</h3>
  <div class="hint d-md-none">← 左右滑動查看完整規格 →</div>
  <div class="tw" tabindex="0" role="region" aria-label="助聽器比較表">
  <table>
   <thead><tr><th>比較項目</th><th>RIC 迷你耳掛機</th><th>ITC / CIC 隱形耳內機</th><th>AI智慧降噪充電款</th></tr></thead>
   <tbody>
    <tr><td>外觀設計</td><td>機身小巧藏於耳後，導線極細幾乎隱形</td><td>依個人耳道取模客製，完全塞入耳道內</td><td>時尚流線機身，擺脫傳統醫療輔具感</td></tr>
-   <tr><td>配戴感受</td><td>透氣度極佳，無耳悶塞感，初次配戴接受度高</td><td>貼合耳道不掉落，戴眼鏡、戴口罩完全不卡</td><td>輕巧穩定，支援藍牙直連手機接聽電話</td></tr>
-   <tr><td>適用聽損</td><td>輕度 ～ 重度聽損皆適用</td><td>輕度 ～ 中重度聽損</td><td>輕度 ～ 極重度聽損</td></tr>
+   <tr><td>配戴感受</td><td>透氣度極佳，耳悶塞感低，初次配戴接受度高</td><td>貼合耳道不掉落，戴眼鏡、戴口罩完全不卡</td><td>輕巧穩定，支援藍牙直連手機接聽電話和LINE，看電視超輕鬆</td></tr>
+   <tr><td>適用聽損</td><td>輕度 ～ 重度聽損皆適用</td><td>輕度 ～ 中度聽損</td><td>輕度 ～ 極重度聽損</td></tr>
    <tr><td>供電方式</td><td>鋅空電池/充電式可選</td><td>鋅空電池/充電式可選</td><td>磁吸式快充，免換微小電池（長輩最愛）</td></tr>
    <tr><td>核心優勢</td><td>音質自然立體、維修保養快速、性價比高</td><td>外觀完全看不出來，極度重視隱私者首選</td><td>AI 自動辨識環境噪音，菜市場、餐廳也能聽清楚</td></tr>
-   <tr><td>推薦族群</td><td>初次配戴者、怕悶塞感、希望自然聽感者</td><td>上班族、重視外觀隱私、常戴眼鏡口罩者</td><td>手部靈活度較弱的長輩、常在吵雜環境社交者</td></tr>
+   <tr><td>推薦族群</td><td>初次配戴者、怕悶塞感、希望自然聽感者</td><td>上班族、重視外觀隱私、常戴眼鏡口罩者</td><td>手部靈活度較弱的長輩、常活躍於吵雜環境社交者</td></tr>
   </tbody>
  </table>
  </div>
@@ -266,7 +100,7 @@ footer a{color:#fff;text-decoration:none}
 
 <section id="products" class="sec products"><div class="wrap">
  <h2>聲揚嚴選國際認證助聽器｜結合 AI 智能科技，還原真實自然好聲音</h2>
- <p>不同於單一品牌門市只能推銷自家產品，聲揚聽力中心集結全球主流醫療級助聽器品牌（如瑞士峰力 Phonak原廠認證機型），並針對台灣長輩的生活環境與聽覺習慣，精選出具備以下核心科技的三大產品系列，讓您一次試戴比較、挑出真正聽得習慣的款式：</p>
+ <p>不同於單一品牌門市只能推銷自家產品，聲揚聽力中心集結全球主流醫療級助聽器品牌（如瑞士峰力 Phonak原廠認證機型以及丹麥GN Resound 瑞聲達助聽器），並針對台灣長輩的生活環境與聽覺習慣，精選出具備以下核心科技的多款產品系列，讓您一次試戴比較、挑出真正聽得習慣的款式：</p>
  <div id="pc" class="carousel slide" data-bs-ride="false" aria-label="產品輪播">
   <div class="carousel-indicators">
    <button type="button" data-bs-target="#pc" data-bs-slide-to="0" class="active" aria-label="第1項"></button>
@@ -274,13 +108,19 @@ footer a{color:#fff;text-decoration:none}
    <button type="button" data-bs-target="#pc" data-bs-slide-to="2" aria-label="第3項"></button>
    <button type="button" data-bs-target="#pc" data-bs-slide-to="3" aria-label="第4項"></button>
    <button type="button" data-bs-target="#pc" data-bs-slide-to="4" aria-label="第5項"></button>
+   <button type="button" data-bs-target="#pc" data-bs-slide-to="5" aria-label="第6項"></button>
+   <button type="button" data-bs-target="#pc" data-bs-slide-to="6" aria-label="第7項"></button>
+   <button type="button" data-bs-target="#pc" data-bs-slide-to="7" aria-label="第8項"></button>
   </div>
   <div class="carousel-inner">
-   <div class="carousel-item active"><img src="./images/Phonak1_AudeoEON_R.jpg" data-size="1200×750" alt="Phonak Audeo EON"><div class="carousel-caption"><h3>Phonak Audeo EON</h3><p>2026 全新AI 人工智慧助聽器，精準過濾雜音、鎖定對話人聲、無線連結功能更強大</p></div></div>
-   <div class="carousel-item"><img src="./images/CROS2-EON-R.jpg" data-size="1200×750" alt="Phonak CROS EON R"><div class="carousel-caption"><h3>Phonak CROS EON R</h3><p>專為單側聽損打造，機身縮小25%更輕盈無感，20小時全天候穩定傳聲與AI智慧降噪，輕鬆聽見每一側的溫暖對話。</p></div></div>
-   <div class="carousel-item"><img src="./images/naida3_Lumity.jpg" data-size="1200×750" alt="Phonak Naida Lumity"><div class="carousel-caption"><h3>Phonak Naida Lumity</h3><p>「Lumity」科技聲音處理技術，在不同環境下幫助用戶聆聽更清晰，機器本身自動偵測並切換程式更可以讓用戶輕鬆自在的使用。</p></div></div>
+   <div class="carousel-item active"><img src="./images/Phonak1_AudeoEON_R.jpg" data-size="1200×750" alt="Phonak Audeo EON"><div class="carousel-caption"><h3>Phonak Audeo EON</h3><p>2026 全新AI 人工智慧助聽器，可隨所在環境變化自動調整更清晰的音質，輕鬆配戴無負擔。</p></div></div>
+   <div class="carousel-item"><img src="./images/CROS2-EON-R.jpg" data-size="1200×750" alt="Phonak CROS EON R"><div class="carousel-caption"><h3>Phonak CROS EON R</h3><p>專為單側聽損打造，能將聲音由聽損側耳傳送至聽力較佳耳朵，隨時都能輕鬆參與對話，保持與世界的連結，電池續航力長達20小時。</p></div></div>
+   <div class="carousel-item"><img src="./images/naida3_Lumity.jpg" data-size="1200×750" alt="Phonak Naida Lumity"><div class="carousel-caption"><h3>Phonak Naida Lumity</h3><p>強力型助聽器，堅固可靠，與支援藍牙的裝置全面連接。</p></div></div>
    <div class="carousel-item"><img src="./images/terra4.jpg" data-size="1200×750" alt="Phonak Terra+/Terra"><div class="carousel-caption"><h3>Phonak Terra+/Terra</h3><p>Terra+/Terra機款提供給用戶CP值更高的選項，同時具備自動偵測及切換程式功能，還可以藍牙無線連接（Android及IOS皆可）。讓用戶用最經濟實惠的價格體驗峰力出色的聆聽技術。</p></div></div>
    <div class="carousel-item"><img src="./images/audeo5.jpg" data-size="1200×750" alt="Phonak Audeo Infinio(Ultra)"><div class="carousel-caption"><h3>Phonak Audeo Infinio(Ultra)</h3><p>推出即瞬響應ERA晶片，將聲音訊號處理進化、無線連接全面穩定、硬體防護升級。讓用戶聆聽得更清楚、操作使用起來更自信。</p></div></div>
+   <div class="carousel-item"><img src="./images/virto-r-infinio.jpg" data-size="1200×750" alt="Phonak Virto R Infinio 客製化助聽器"><div class="carousel-caption"><h3>Phonak Virto R Infinio 客製化助聽器</h3><p>Phonak Virto R Infinio客製化的充電助聽器，結合卓越音質、個人化舒適度與無縫連線能力，專為您的耳型量身打造，自然融入日常生活。</p></div></div>
+   <div class="carousel-item"><img src="./images/audeo-eon-sphere.jpg" data-size="1200×750" alt="Phonak Audeo EON Sphere"><div class="carousel-caption"><h3>Phonak Audeo EON Sphere</h3><p>Phonak Audeo EON Sphere讓清晰隨你而行，AI技術可減少來自周圍環境的干擾，讓您可以聽到重要的聲音，小巧輕便全天佩戴輕鬆無感。</p></div></div>
+   <div class="carousel-item"><img src="./images/resound-savi.jpg" data-size="1200×750" alt="ReSound Savi"><div class="carousel-caption"><h3>ReSound Savi</h3><p>強調佩戴舒適與聽覺自然，連結自然，瑞聲達Savi系列同時有充電式與電池式兩種款式，高性價比的選擇。</p></div></div>
   </div>
   <button class="carousel-control-prev" type="button" data-bs-target="#pc" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">上一個</span></button>
   <button class="carousel-control-next" type="button" data-bs-target="#pc" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">下一個</span></button>
@@ -334,7 +174,7 @@ footer a{color:#fff;text-decoration:none}
  <h2>🌟 給摯愛一份聽得見的陪伴，現在就預約免費評估！</h2>
  <p>聽力退化不會自己變好，但及早介入能大幅改善長輩的生活品質與家庭溝通。聲揚堅持「一對一預約制」，確保每位貴賓都能享有專屬、不受打擾的隔音檢測空間與充足的試聽時間。</p>
  <ol>
-  <li><b>全程免費：</b>純音聽力檢查、耳道檢視與多品牌試戴皆不收費。</li>
+  <li><b>全程免費：</b>純音聽力評估、耳道檢視與多品牌試戴皆不收費。</li>
   <li><b>零壓力體驗：</b>國考聽力師專業解說，絕不強迫推銷。</li>
   <li><b>補助代辦協助：</b>現場專人協助評估政府輔具補助資格。</li>
  </ol>
@@ -345,7 +185,7 @@ footer a{color:#fff;text-decoration:none}
 
 <footer><div class="wrap">
  <div class="frow">
-  <span><b style="color:#fff">聲揚助聽器（新北林口）</b></span><span class="sep">｜</span>
+  <span><b class="brand-name">聲揚助聽器（新北林口）</b></span><span class="sep">｜</span>
   <span>244新北市林口區文化三路一段419號2樓</span><span class="sep">｜</span>
   <span>電話：<a href="tel:0226086799">02-2608-6799</a></span><span class="sep">｜</span>
   <span class="d-inline-flex align-items-center gap-3">追蹤我們
@@ -357,8 +197,8 @@ footer a{color:#fff;text-decoration:none}
 </div></footer>
 
 <div class="sticky-bar d-md-none">
- <a href="tel:0226086799" style="background:var(--navy)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>來電諮詢</a>
- <a href="https://lin.ee/YdcoSua" target="_blank" rel="noopener" style="background:var(--line)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>LINE諮詢</a>
+ <a class="call" href="tel:0226086799"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>來電諮詢</a>
+ <a class="chat" href="https://lin.ee/YdcoSua" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>LINE諮詢</a>
 </div>
 
 <button class="to-top" id="toTop" type="button" aria-label="回到頁面頂端">
