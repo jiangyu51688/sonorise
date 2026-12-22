@@ -202,3 +202,43 @@ html.menu-open .line-fixed{visibility:hidden}
 .btn-outline{display:inline-block;border:2px solid var(--navy);color:var(--navy);background:transparent;font-weight:700;border-radius:50px;padding:12px 26px;font-size:17px;text-decoration:none;transition:background .2s,color .2s}
 .btn-outline:hover{background:var(--navy);color:#fff}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* 聽力師介紹頁 */
+.aud-tagline{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:700;color:var(--navy);line-height:1.45;margin:0 0 18px}
+.page-head .lead+.lead{margin-top:0}
+.aud-main{display:flex;gap:40px;align-items:flex-start}
+.aud-photo{width:260px;max-width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%;flex:none;background:#eee}
+.aud-info{flex:1;min-width:0}
+.aud-info h2{margin-bottom:18px}
+.aud-info h3{font-size:1.1rem;color:var(--navy);margin:22px 0 10px;padding-left:10px;border-left:4px solid var(--line)}
+.aud-tags{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0}
+.aud-tags li{background:var(--cream);border:1px solid #e3ddd3;border-radius:50px;padding:6px 16px;color:var(--navy);font-weight:500}
+.aud-list{margin:0;padding-left:1.2em}
+.aud-list li{margin:0 0 8px}
+.aud-paper{margin-top:14px;font-size:.875rem;color:#8a94a3;line-height:1.7}
+.aud-paper a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.aud-paper a:hover{color:var(--navy)}
+.aud-paper-label{font-size:inherit;font-weight:700;color:inherit;margin:0 0 6px}
+.aud-paper ul{margin:0;padding-left:1.2em}
+.aud-paper li{font-size:inherit;color:inherit;margin:0 0 8px}
+.aud-scroll{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:28px 12px 32px;margin:0 -12px;scrollbar-width:thin}
+.aud-card{flex:0 0 300px;scroll-snap-align:center;background:#fff;border-radius:16px;padding:24px 20px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.aud-card img{width:110px;height:110px;aspect-ratio:1/1;object-fit:cover;border-radius:50%;background:#eee;margin-bottom:14px}
+.aud-card h3{font-size:1.2rem;margin:0 0 4px;color:var(--navy)}
+.aud-card .aud-role{font-size:.95rem;margin:0 0 10px;font-weight:700;color:var(--navy)}
+.aud-card p{margin:0 0 8px;line-height:1.6}
+@media(hover:hover) and (min-width:768px){
+ .aud-card{transition:transform .25s ease,box-shadow .25s ease}
+ .aud-card:hover{transform:scale(1.1);box-shadow:0 8px 24px rgba(0,0,0,.14);position:relative;z-index:1}
+}
+@media(min-width:992px){.aud-scroll{justify-content:center}}
+@media(max-width:767.98px){
+ .aud-main{flex-direction:column;align-items:center;gap:20px}
+ .aud-photo{width:180px}
+ .aud-info{width:100%}
+ .aud-card{flex-basis:82%}
+}
+.source a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.final-sec.aud-cta{background-image:url('../images/inside01-1.jpg')}
+.final-sec .btn-outline{border-color:#fff;color:#fff}
+.final-sec .btn-outline:hover{background:#fff;color:var(--navy)}
