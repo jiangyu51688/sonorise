@@ -61,7 +61,7 @@
    setOpen(false,false);
    if(href==='#top'){window.scrollTo({top:0,behavior:behavior()});return;}
    var t=document.querySelector(href);
-   if(t){t.scrollIntoView({behavior:behavior(),block:'start'});if(history.replaceState)history.replaceState(null,'',href);}
+   if(t){t.scrollIntoView({behavior:behavior(),block:'start'});try{if(history.replaceState)history.replaceState(null,'',href);}catch(err){}}
   });
  });
  /* 從其他頁面帶著 #區塊 進來時，待圖片載入、版面穩定後再對位一次 */
@@ -135,4 +135,17 @@
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   top.addEventListener('click',function(){window.scrollTo({top:0,behavior:behavior()});});
  }
+
+ /* 7. 嚴選產品輪播：每次進入頁面隨機從其中一款開始顯示（順序不變，仍可左右切換） */
+ (function(){
+  var pc=document.getElementById('pc');if(!pc)return;
+  var items=pc.querySelectorAll('.carousel-item'),dots=pc.querySelectorAll('.carousel-indicators button');
+  if(items.length<2)return;
+  var n=Math.floor(Math.random()*items.length);
+  for(var k=0;k<items.length;k++){
+   items[k].classList.toggle('active',k===n);
+   if(dots[k]){dots[k].classList.toggle('active',k===n);
+    if(k===n)dots[k].setAttribute('aria-current','true');else dots[k].removeAttribute('aria-current');}
+  }
+ })();
 })();
