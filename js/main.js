@@ -136,16 +136,29 @@
   top.addEventListener('click',function(){window.scrollTo({top:0,behavior:behavior()});});
  }
 
- /* 7. 嚴選產品輪播：每次進入頁面隨機從其中一款開始顯示（順序不變，仍可左右切換） */
+ /* 7. 嚴選產品：一次露出約 1.5 款（可看到下一款提示可滑動），每次進入頁面隨機從其中一款開始 */
  (function(){
-  var pc=document.getElementById('pc');if(!pc)return;
-  var items=pc.querySelectorAll('.carousel-item'),dots=pc.querySelectorAll('.carousel-indicators button');
-  if(items.length<2)return;
-  var n=Math.floor(Math.random()*items.length);
-  for(var k=0;k<items.length;k++){
-   items[k].classList.toggle('active',k===n);
-   if(dots[k]){dots[k].classList.toggle('active',k===n);
-    if(k===n)dots[k].setAttribute('aria-current','true');else dots[k].removeAttribute('aria-current');}
+  var st=document.getElementById('pc');if(!st)return;
+  var cards=st.querySelectorAll('.pcard');if(cards.length<2)return;
+  var prev=document.querySelector('.pnav.prev'),next=document.querySelector('.pnav.next');
+  function step(){var w=cards[0].getBoundingClientRect().width;return w+16;}
+  function upd(){
+   var max=st.scrollWidth-st.clientWidth-2;
+   if(prev)prev.disabled=st.scrollLeft<=2;
+   if(next)next.disabled=st.scrollLeft>=max;
   }
+  var n=Math.floor(Math.random()*(cards.length-1));
+  st.style.scrollBehavior='auto';
+  st.scrollLeft=n*step();
+  st.style.scrollBehavior='';
+  upd();
+  st.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  if(prev)prev.addEventListener('click',function(){st.scrollBy({left:-step(),behavior:'smooth'});});
+  if(next)next.addEventListener('click',function(){st.scrollBy({left:step(),behavior:'smooth'});});
+  st.addEventListener('keydown',function(e){
+   if(e.key==='ArrowRight'){st.scrollBy({left:step(),behavior:'smooth'});e.preventDefault();}
+   if(e.key==='ArrowLeft'){st.scrollBy({left:-step(),behavior:'smooth'});e.preventDefault();}
+  });
  })();
 })();

@@ -76,13 +76,18 @@ thead th:first-child{background:#16304f;color:#fff;font-weight:700}
 
 /* Products */
 .products{background:#f3f3f1}
-.carousel{max-width:760px;margin:24px auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(30,58,95,.12)}
-.carousel-item img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.carousel-caption{position:static;background:#fff;color:var(--text);text-align:left;padding:20px 24px 48px}
-.carousel-caption h3{font-size:22px;margin-bottom:8px}.carousel-caption p{margin:0}
-.carousel-control-prev,.carousel-control-next{top:0;bottom:auto;height:min(46vw,300px);width:15%}
-.carousel-control-prev-icon,.carousel-control-next-icon{background-color:rgba(30,58,95,.8);border-radius:50%;padding:20px;background-size:50%}
-.carousel-indicators{bottom:8px}.carousel-indicators [data-bs-target]{background-color:var(--navy);width:12px;height:12px;border-radius:50%}
+.pwrap{position:relative;max-width:940px;margin:24px auto}
+.pstrip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 12px;scroll-behavior:smooth}
+.pstrip::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 calc((100% - 8px)/1.5);scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(30,58,95,.12)}
+.pcard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.pcap{background:#fff;color:var(--text);text-align:left;padding:16px 20px 20px}
+.pcap h3{font-size:20px;margin:0 0 6px}
+.pcap p{margin:0}
+.pnav{position:absolute;top:calc((100% - 12px)/2 - 60px);z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(30,58,95,.85);color:#fff;font-size:28px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 4px}
+.pnav.prev{left:8px}.pnav.next{right:8px}
+.pnav:disabled{opacity:.3;cursor:default}
+@media(max-width:767.98px){.pnav{width:38px;height:38px;font-size:24px}.pcap h3{font-size:18px}}
 
 /* About */
 .about{position:relative;color:#fff;background:#0a0f1c url('../images/sec2bg.jpg') center/cover no-repeat}
@@ -242,6 +247,6 @@ html.menu-open .line-fixed{visibility:hidden}
 .final-sec.aud-cta{background-image:url('../images/inside01-1.jpg')}
 .final-sec .btn-outline{border-color:#fff;color:#fff}
 .final-sec .btn-outline:hover{background:#fff;color:var(--navy)}
-.carousel-caption .fn{font-size:10px;line-height:1.5;color:#a3a9b3;margin-top:8px;word-break:break-word}
-.carousel-caption .fn a{color:inherit;text-decoration:underline}
+.pcap .fn{font-size:10px;line-height:1.5;color:#a3a9b3;margin-top:8px;word-break:break-word}
+.pcap .fn a{color:inherit;text-decoration:underline}
 .copy{max-width:760px;margin-left:auto;margin-right:auto}
