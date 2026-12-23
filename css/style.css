@@ -242,3 +242,5 @@ html.menu-open .line-fixed{visibility:hidden}
 .final-sec.aud-cta{background-image:url('../images/inside01-1.jpg')}
 .final-sec .btn-outline{border-color:#fff;color:#fff}
 .final-sec .btn-outline:hover{background:#fff;color:var(--navy)}
+.carousel-caption .fn{font-size:10px;line-height:1.5;color:#a3a9b3;margin-top:8px;word-break:break-word}
+.carousel-caption .fn a{color:inherit;text-decoration:underline}
